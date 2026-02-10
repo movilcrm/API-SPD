@@ -59,7 +59,9 @@ public class ApiFETask implements Runnable {
         int xCountry_id = 46;
         //--
         int xPayment_form_id = 2;   // 2-credito , 1-contado
-        int xPayment_method_id = 10; // 10-efectivo
+       // int xPayment_method_id = 10; // 10-efectivo
+       // int xPayment_method_id = 31; // 31-Transferencia Débito
+        int xPayment_method_id = 75; // 75-Acuerdo mutuo
 
         //
         int xType_operation_id = 28;
