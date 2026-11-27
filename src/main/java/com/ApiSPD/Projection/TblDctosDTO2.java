@@ -93,5 +93,7 @@ public interface TblDctosDTO2 {
 	Integer getTaxId_Iva();
 	Double getVrUnitarioRteFuente();
 	Double getVrUnitarioRteIva();
+	
+	String getTipoIdTercero();
 
 }

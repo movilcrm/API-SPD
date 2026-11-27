@@ -79,6 +79,12 @@ public class ApiFETask implements Runnable {
         String office_lending_company = "OFICINA DE RECAUDO";
         String contract_number = "11111";
         String duration_of_the_billing_cycle = "1.00";
+        
+        //---Tipo Persona
+        String xIdPersonaNatural = "C";
+        
+        Integer xIdPersona_juridica = 1;
+        Integer xIdPersona_natural = 2;
 
 
         //org.json.JSONArray arrDcto = new org.json.JSONArray();
@@ -385,6 +391,24 @@ public class ApiFETask implements Runnable {
                     objCustomer.put("type_document_identification_id", 3);
                     objCustomer.put("municipality_id", listaDctoArr.get(xIndice).getIdCiudad());
                     
+                    
+                    //TIPO PERSONA
+                    if ( listaDctoArr.get(xIndice).getTipoIdTercero().equalsIgnoreCase(xIdPersonaNatural) ) {
+
+                        //
+                    	objCustomer.put("type_regime_id", 2);
+                        objCustomer.put("type_organization_id", xIdPersona_natural);
+                        objCustomer.put("type_document_identification_id", 3);
+
+                    } else {
+                    	
+                    	objCustomer.put("type_regime_id", 2);
+                        objCustomer.put("type_organization_id", xIdPersona_juridica);
+                        objCustomer.put("type_document_identification_id", 6);
+                        objCustomer.put("dv", getDV(listaDctoArr.get(xIndice).getCC_Nit()));
+
+                    }
+                    
                     // Agrega al JSON general
                     objDcto.put("customer", objCustomer);
                     
@@ -597,6 +621,35 @@ public class ApiFETask implements Runnable {
 
     public void setSpdPIN(int spdPIN) {
         this.spdPIN = spdPIN;
+    }
+    
+    
+    public int getDV(String idCliente) {
+
+        //
+        String nit = idCliente;
+
+        int digito = 0, acum = 0, residuo = 0;
+        char[] nit_array = nit.toCharArray();
+        int[] primos = {3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 39, 67, 71};
+        int max = nit_array.length;
+
+        //
+        for (int i = 0; i < nit.length(); i++) {
+            acum += Integer.parseInt(String.valueOf(nit_array[max - 1])) * primos[i];
+            max--;
+        }
+
+        //
+        residuo = acum % 11;
+
+        //
+        if (residuo > 1) {
+            digito = 11 - residuo;
+        } else {
+            digito = residuo;
+        }
+        return digito;
     }
 
 }

@@ -25,8 +25,8 @@ public class ApiSpdApplication {
         int xIdPeriodo = Integer.parseInt(args[2]);
         
 //        int xIdLocal = 103;
-//        int xIdTipoOrden = 29;
-//        int xIdPeriodo = 202503;
+//        int xIdTipoOrden = 9;
+//        int xIdPeriodo = 202604;
         
         
        // Ejecutamos la aplicación Spring y obtenemos el contexto

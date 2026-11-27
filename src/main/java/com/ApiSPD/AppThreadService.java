@@ -189,6 +189,8 @@ public class AppThreadService implements Runnable {
 	                   Integer idDcto = listaDctoArr.get(xIndice).getIdDcto();
 	                   String jsonGenerado = miHilo1.getJson();
 	                   
+
+	                   
 	                   jsonPorDcto.put(idDcto, jsonGenerado); // Guarda el json generado
 	                   REQUEST_URL_PorDcto.put(idDcto, urlFactura);// Guarda la URL
 
@@ -366,6 +368,7 @@ public class AppThreadService implements Runnable {
 	                    
 	                    String URL = REQUEST_URL_PorDcto.get(idDcto);
 
+
 	                    // #2-Envia DIAN	                	
 	                	ApiFEGenerador miHilo2 = applicationContext.getBean(ApiFEGenerador.class);
 	                	
@@ -389,6 +392,7 @@ public class AppThreadService implements Runnable {
 
 	                    //Se obtiene respuesta de la DIAN
 	                    String xReponse = miHilo2.getJsonresponse();
+	                    System.out.println("xReponse es " + xReponse);
 
 	                    //         
 	                    int xEnvioFE_Dian = 2; //con FE Dian ( cufe + qr + zip )         
